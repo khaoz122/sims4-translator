@@ -1,5 +1,7 @@
 # The Sims 4 Translator
 
+Fork of [voky1/sims4-translator](https://github.com/voky1/sims4-translator) (MIT). Version 1.5 adds a fix for the Google Translate **429** rate limit and an **AI** engine.
+
 _I don't know much English, so I used a translator to describe it. I'm sorry about that!_
 
 This is a simple program for easy translation of mods for The Sims 4.  
@@ -18,6 +20,16 @@ This is a simple program for easy translation of mods for The Sims 4.
 - Save the dictionary if you plan to edit the translation or are going to translate new versions of the mod.
 - Save the translation in a separate package or save the translation immediately in an open mod (finalization).
 - Profit.
+
+## AI translation
+
+In Options, fill in:
+
+- **API key** — your own key. It is saved only in `prefs/config.xml` on this computer and is not sent anywhere except the endpoint you choose.
+- **Base URL** — default `https://api.x.ai/v1` (Grok). Any OpenAI-compatible `/chat/completions` endpoint works.
+- **Model** — default `grok-4.5`. Change it if your account uses another model id (for example `grok-4.7`).
+
+The engine appears in the translate list after the key is saved. Pick **AI**, then translate.
 
 ## Languages
 

@@ -64,7 +64,10 @@ class ConfigManager:
         },
         'api': {
             'engine': '',
-            'deepl_key': ''
+            'deepl_key': '',
+            'ai_key': '',
+            'ai_base': 'https://api.x.ai/v1',
+            'ai_model': 'grok-4.5'
         },
         'view': {
             'id': True,

@@ -1,5 +1,13 @@
 # Changelog
 
+## Version 1.5 - 2026-12-25
+
+- Fixed Google Translate error 429: requests are paced, retried with backoff, and a blocked line no longer aborts the whole batch
+- Google now uses the JSON translate endpoint instead of scraping the mobile page (this also avoided error 500 when the page layout changed)
+- If Google keeps refusing a short line, that line falls back to MyMemory
+- Added an AI engine (OpenAI-compatible, Grok by default). Set the key, base URL and model in Options
+- Multiline translation is available for the AI engine
+
 ## Version 1.4 - 2025-08-05
 
 - Resolved issues with Google Translate (It's not perfect, so check the results)

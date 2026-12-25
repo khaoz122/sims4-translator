@@ -2,7 +2,7 @@
 
 from PySide6.QtCore import Qt, QCoreApplication, QObject, QTimer, QAbstractTableModel, \
     Signal, Slot, QThreadPool, QRunnable
-from PySide6.QtWidgets import QHeaderView, QStyledItemDelegate, QDialog
+from PySide6.QtWidgets import QHeaderView, QStyledItemDelegate, QDialog, QFormLayout, QGroupBox, QLabel, QLineEdit
 from PySide6.QtGui import QColor
 
 from windows.ui.options_dialog import Ui_OptionsDialog
@@ -187,6 +187,7 @@ class OptionsDialog(QDialog, Ui_OptionsDialog):
 
         self.txt_path.setText(config.value('dictionaries', 'gamepath'))
         self.txt_deepl_key.setText(config.value('api', 'deepl_key'))
+        self._build_ai_fields()
 
         self.cb_language.currentIndexChanged.connect(self.interface_change)
         self.cb_theme.currentIndexChanged.connect(self.theme_change)
@@ -197,6 +198,9 @@ class OptionsDialog(QDialog, Ui_OptionsDialog):
         self.btn_path.clicked.connect(self.select_path)
 
         self.txt_deepl_key.textChanged.connect(self.change_deepl_key)
+        self.txt_ai_key.textChanged.connect(self.change_ai)
+        self.txt_ai_base.textChanged.connect(self.change_ai)
+        self.txt_ai_model.textChanged.connect(self.change_ai)
 
         self.btn_build.clicked.connect(self.build_click)
 
@@ -244,6 +248,13 @@ class OptionsDialog(QDialog, Ui_OptionsDialog):
         self.tabs.setTabText(self.tabs.indexOf(self.tab_general), interface.text('OptionsDialog', 'General'))
         self.tabs.setTabText(self.tabs.indexOf(self.tab_dictionaries), interface.text('OptionsDialog', 'Dictionaries'))
         self.gb_deepl.setTitle(interface.text('OptionsDialog', 'DeepL API key'))
+        self.gb_ai.setTitle(interface.text('OptionsDialog', 'AI translation'))
+        self.lbl_ai_key.setText(interface.text('OptionsDialog', 'API key'))
+        self.lbl_ai_base.setText(interface.text('OptionsDialog', 'Base URL'))
+        self.lbl_ai_model.setText(interface.text('OptionsDialog', 'Model'))
+        self.lbl_ai_hint.setText(interface.text(
+            'OptionsDialog',
+            'OpenAI-compatible endpoint. Default is Grok (api.x.ai). The key is stored only on this computer.'))
 
         self.lbl_language.setText(interface.text('OptionsDialog', 'Language'))
         self.lbl_theme.setText(interface.text('OptionsDialog', 'Theme'))
@@ -290,6 +301,39 @@ class OptionsDialog(QDialog, Ui_OptionsDialog):
 
     def change_deepl_key(self):
         config.set_value('api', 'deepl_key', self.txt_deepl_key.text())
+
+    def change_ai(self):
+        config.set_value('api', 'ai_key', self.txt_ai_key.text().strip())
+        config.set_value('api', 'ai_base', self.txt_ai_base.text().strip() or 'https://api.x.ai/v1')
+        config.set_value('api', 'ai_model', self.txt_ai_model.text().strip() or 'grok-4.5')
+
+    def _build_ai_fields(self):
+        self.gb_ai = QGroupBox(self.tab_general)
+        form = QFormLayout(self.gb_ai)
+
+        self.lbl_ai_key = QLabel(self.gb_ai)
+        self.lbl_ai_base = QLabel(self.gb_ai)
+        self.lbl_ai_model = QLabel(self.gb_ai)
+        self.lbl_ai_hint = QLabel(self.gb_ai)
+        self.lbl_ai_hint.setWordWrap(True)
+
+        self.txt_ai_key = QLineEdit(self.gb_ai)
+        self.txt_ai_key.setEchoMode(QLineEdit.EchoMode.Password)
+        self.txt_ai_base = QLineEdit(self.gb_ai)
+        self.txt_ai_model = QLineEdit(self.gb_ai)
+
+        self.txt_ai_key.setText(config.value('api', 'ai_key') or '')
+        self.txt_ai_base.setText(config.value('api', 'ai_base') or 'https://api.x.ai/v1')
+        self.txt_ai_model.setText(config.value('api', 'ai_model') or 'grok-4.5')
+
+        form.addRow(self.lbl_ai_key, self.txt_ai_key)
+        form.addRow(self.lbl_ai_base, self.txt_ai_base)
+        form.addRow(self.lbl_ai_model, self.txt_ai_model)
+        form.addRow(self.lbl_ai_hint)
+
+        layout = self.tab_general.layout()
+        layout.insertWidget(max(0, layout.count() - 1), self.gb_ai)
+        self.setMinimumHeight(680)
 
     def change_path(self):
         config.set_value('dictionaries', 'gamepath', self.txt_path.text())

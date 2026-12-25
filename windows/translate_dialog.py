@@ -105,7 +105,10 @@ class BatchTranslateWorker(QRunnable):
                 chunk.flag = FLAG_VALIDATED
 
         else:
-            self.signals.error.emit(response.text)
+            if response.status_code in (401, 403, 456):
+                self.signals.error.emit(response.text)
+            else:
+                self.signals.warning.emit(response.text)
 
         self.signals.finished.emit()
 
@@ -127,6 +130,7 @@ class TranslateDialog(QDialog, Ui_TranslateDialog):
         self.__translating = False
         self.__error = False
         self.__log = []
+        self.__warn_count = 0
 
         self.check_api()
 
@@ -167,7 +171,7 @@ class TranslateDialog(QDialog, Ui_TranslateDialog):
 
     def check_api(self):
         api = self.cb_api.currentText().lower()
-        if api == 'deepl':
+        if api in ('deepl', 'ai'):
             self.rb_fast.setEnabled(True)
         else:
             self.rb_fast.setEnabled(False)
@@ -194,7 +198,8 @@ class TranslateDialog(QDialog, Ui_TranslateDialog):
         self.btn_translate.setText(interface.text('TranslateDialog', 'Stop translate'))
 
         if self.rb_fast.isChecked():
-            chunk_items = split_by_char_limit(items, 1024)
+            limit = 6000 if self.cb_api.currentText().lower() == 'ai' else 1024
+            chunk_items = split_by_char_limit(items, limit)
         else:
             chunk_items = items
 
@@ -202,10 +207,17 @@ class TranslateDialog(QDialog, Ui_TranslateDialog):
         self.__translating = True
         self.__error = False
         self.__log = []
+        self.__warn_count = 0
 
         self.edt_log.clear()
 
         progress_signals.initiate.emit(interface.text('System', 'Translating...'), self.__progress)
+
+        engine = self.cb_api.currentText().lower()
+        if engine in ('google', 'mymemory'):
+            self.__pool.setMaxThreadCount(1)
+        else:
+            self.__pool.setMaxThreadCount(3)
 
         for chunk in chunk_items:
             if not self.__error:
@@ -249,8 +261,13 @@ class TranslateDialog(QDialog, Ui_TranslateDialog):
 
     @Slot(str)
     def __warning_translate_chunk(self, text: str):
-        self.__log.append(text)
-        self.print_log()
+        self.__warn_count += 1
+        if self.__warn_count <= 12:
+            self.__log.append(text)
+            self.print_log()
+        elif self.__warn_count == 13:
+            self.__log.append(interface.text('TranslateDialog', 'Further errors were hidden. Translation continues.'))
+            self.print_log()
 
     def print_log(self):
         self.edt_log.setText('<br>'.join(self.__log))

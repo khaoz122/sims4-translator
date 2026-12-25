@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="es_ES" name="Español (Spanish)" version="1.4" authors="Onnya">
+<ts language="es_ES" name="Español (Spanish)" version="1.5" authors="Onnya">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -366,6 +366,22 @@ Errors:
       <source>There was a temporary problem with the DeepL Service.</source>
       <translation>Parece que hay un problema temporal con el servicio de DeepL.</translation>
     </string>
+    <string>
+      <source>AI API key is not set.</source>
+      <translation>No hay clave de API de IA.</translation>
+    </string>
+    <string>
+      <source>Could not read the translation service response.</source>
+      <translation>No se pudo leer la respuesta del servicio de traducción.</translation>
+    </string>
+    <string>
+      <source>Rate limit reached. This line was skipped after retrying.</source>
+      <translation>Límite de peticiones alcanzado. Esta línea se omitió tras reintentar.</translation>
+    </string>
+    <string>
+      <source>A maximum of 500 characters is allowed.</source>
+      <translation>Se permite un máximo de 500 caracteres.</translation>
+    </string>
   </context>
   <context name="OptionsDialog">
     <string>
@@ -451,6 +467,26 @@ Errors:
     <string>
       <source>DeepL API key</source>
       <translation>Clave API de DeepL</translation>
+    </string>
+    <string>
+      <source>AI translation</source>
+      <translation>Traducción con IA</translation>
+    </string>
+    <string>
+      <source>API key</source>
+      <translation>Clave API</translation>
+    </string>
+    <string>
+      <source>Base URL</source>
+      <translation>URL base</translation>
+    </string>
+    <string>
+      <source>Model</source>
+      <translation>Modelo</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible endpoint. Default is Grok (api.x.ai). The key is stored only on this computer.</source>
+      <translation>Servicio compatible con OpenAI. Por defecto es Grok (api.x.ai). La clave se guarda solo en este equipo.</translation>
     </string>
     <string>
       <source>Language</source>
@@ -709,6 +745,10 @@ Errors:
     <string>
       <source>Stop translate</source>
       <translation>Detener traducción</translation>
+    </string>
+    <string>
+      <source>Further errors were hidden. Translation continues.</source>
+      <translation>Se ocultaron más errores. La traducción continúa.</translation>
     </string>
   </context>
   <context name="TextEditor">
