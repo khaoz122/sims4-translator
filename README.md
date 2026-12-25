@@ -31,6 +31,12 @@ In Options, fill in:
 
 The engine appears in the translate list after the key is saved. Pick **AI**, then translate.
 
+## Ejecutable de Windows
+
+No hace falta instalar Python. En [Releases](https://github.com/khaoz122/sims4-translator/releases) descarga `Sims4Translator-windows.zip`, descomprímelo y abre `Sims4Translator.exe`.
+
+Windows puede mostrar un aviso de SmartScreen porque el programa no está firmado. Pulsa **Más información** y luego **Ejecutar de todas formas**.
+
 ## Languages
 
 Starting from version 1.2, the translation of the interface has been made into separate files. They are available in the folder:

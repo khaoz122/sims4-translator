@@ -1,0 +1,57 @@
+name: Windows executable
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Build
+        run: pyinstaller --noconfirm Sims4Translator.spec
+
+      - name: Zip
+        shell: pwsh
+        run: |
+          if (Test-Path Sims4Translator-windows.zip) { Remove-Item Sims4Translator-windows.zip }
+          Compress-Archive -Path dist\Sims4Translator -DestinationPath Sims4Translator-windows.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sims4Translator-windows
+          path: Sims4Translator-windows.zip
+          if-no-files-found: error
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v1.5.0' }}
+          name: Sims 4 Translator 1.5 para Windows
+          body: |
+            Descomprime el zip y abre `Sims4Translator.exe`. No hace falta instalar Python.
+
+            Windows puede avisar que el archivo no está firmado (SmartScreen). Elige Más información y Ejecutar de todas formas.
+
+            La clave de IA se escribe en Opciones y se guarda en `prefs/config.xml`, dentro de esta misma carpeta.
+          files: Sims4Translator-windows.zip
+          make_latest: true
+          overwrite_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

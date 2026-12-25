@@ -2,6 +2,31 @@
 
 import os
 import sys
+
+
+def _prepare_runtime():
+    """Run from the program folder so prefs/, fonts/ and dictionary/ stay writable."""
+    if getattr(sys, 'frozen', False):
+        base = os.path.dirname(os.path.abspath(sys.executable))
+        internal = os.path.join(base, '_internal')
+        if not os.path.isdir(os.path.join(base, 'prefs')) and os.path.isdir(os.path.join(internal, 'prefs')):
+            base = internal
+    else:
+        base = os.path.dirname(os.path.abspath(__file__))
+    os.chdir(base)
+
+    def _crash_log(exc_type, exc, tb):
+        import traceback
+        path = os.path.join(base, 'Sims4Translator.log')
+        with open(path, 'a', encoding='utf-8') as handle:
+            traceback.print_exception(exc_type, exc, tb, file=handle)
+        sys.__excepthook__(exc_type, exc, tb)
+
+    sys.excepthook = _crash_log
+
+
+_prepare_runtime()
+
 import glob
 from PySide6.QtWidgets import QApplication
 from PySide6.QtGui import QFontDatabase

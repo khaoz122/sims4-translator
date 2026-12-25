@@ -7,6 +7,7 @@
 - If Google keeps refusing a short line, that line falls back to MyMemory
 - Added an AI engine (OpenAI-compatible, Grok by default). Set the key, base URL and model in Options
 - Multiline translation is available for the AI engine
+- Windows build: unzip `Sims4Translator-windows.zip` and run `Sims4Translator.exe` (no Python required)
 
 ## Version 1.4 - 2025-08-05
 
