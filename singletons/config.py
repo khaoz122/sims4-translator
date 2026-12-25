@@ -56,7 +56,8 @@ class ConfigManager:
         },
         'template': {
             'conflict': '1_{name}_{lang_d}',
-            'non_conflict': 'z_{name}_{lang_d}'
+            'non_conflict': 'z_{name}_{lang_d}',
+            'translator': ''
         },
         'translation': {
             'source': 'ENG_US',

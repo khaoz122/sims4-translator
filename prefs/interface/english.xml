@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="en_US" name="English" version="1.5" authors="">
+<ts language="en_US" name="English" version="1.5.1" authors="">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -466,6 +466,14 @@ Errors:
     </string>
     <string>
       <source>DeepL API key</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Translator name</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Added at the end of the saved package. Example: 1_Mod_SPA_ES_yourname. Leave it empty to keep the current name.</source>
       <translation/>
     </string>
     <string>

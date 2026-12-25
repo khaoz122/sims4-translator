@@ -23,6 +23,7 @@ from singletons.state import app_state
 from singletons.undo import undo
 from utils.functions import open_supported, open_xml, save_package, save_xml
 from utils.constants import *
+from storages.container import with_translator
 
 
 class ColumnAction(QAction):
@@ -545,8 +546,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
     def save_as():
         package = app_state.packages_storage.current_package
         filename = save_package(
-            package.filename if package else 'translate_merged_' + config.value('translation',
-                                                                                'destination'))
+            package.filename if package else with_translator(
+                'translate_merged_' + str(config.value('translation', 'destination') or '')))
         if filename:
             app_state.packages_storage.save(filename)
 

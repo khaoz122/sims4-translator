@@ -2,7 +2,8 @@
 
 from PySide6.QtCore import Qt, QCoreApplication, QObject, QTimer, QAbstractTableModel, \
     Signal, Slot, QThreadPool, QRunnable
-from PySide6.QtWidgets import QHeaderView, QStyledItemDelegate, QDialog, QFormLayout, QGroupBox, QLabel, QLineEdit
+from PySide6.QtWidgets import QHeaderView, QStyledItemDelegate, QDialog, QFormLayout, QGroupBox, QLabel, QLineEdit, \
+    QVBoxLayout
 from PySide6.QtGui import QColor
 
 from windows.ui.options_dialog import Ui_OptionsDialog
@@ -188,6 +189,7 @@ class OptionsDialog(QDialog, Ui_OptionsDialog):
         self.txt_path.setText(config.value('dictionaries', 'gamepath'))
         self.txt_deepl_key.setText(config.value('api', 'deepl_key'))
         self._build_ai_fields()
+        self._build_translator_field()
 
         self.cb_language.currentIndexChanged.connect(self.interface_change)
         self.cb_theme.currentIndexChanged.connect(self.theme_change)
@@ -201,6 +203,7 @@ class OptionsDialog(QDialog, Ui_OptionsDialog):
         self.txt_ai_key.textChanged.connect(self.change_ai)
         self.txt_ai_base.textChanged.connect(self.change_ai)
         self.txt_ai_model.textChanged.connect(self.change_ai)
+        self.txt_translator.textChanged.connect(self.change_translator)
 
         self.btn_build.clicked.connect(self.build_click)
 
@@ -248,6 +251,10 @@ class OptionsDialog(QDialog, Ui_OptionsDialog):
         self.tabs.setTabText(self.tabs.indexOf(self.tab_general), interface.text('OptionsDialog', 'General'))
         self.tabs.setTabText(self.tabs.indexOf(self.tab_dictionaries), interface.text('OptionsDialog', 'Dictionaries'))
         self.gb_deepl.setTitle(interface.text('OptionsDialog', 'DeepL API key'))
+        self.gb_translator.setTitle(interface.text('OptionsDialog', 'Translator name'))
+        self.lbl_translator_hint.setText(interface.text(
+            'OptionsDialog',
+            'Added at the end of the saved package. Example: 1_Mod_SPA_ES_yourname. Leave it empty to keep the current name.'))
         self.gb_ai.setTitle(interface.text('OptionsDialog', 'AI translation'))
         self.lbl_ai_key.setText(interface.text('OptionsDialog', 'API key'))
         self.lbl_ai_base.setText(interface.text('OptionsDialog', 'Base URL'))
@@ -298,6 +305,22 @@ class OptionsDialog(QDialog, Ui_OptionsDialog):
         self.model.count = len(self.model.items)
 
         self.tableview.setModel(self.model)
+
+    def change_translator(self):
+        config.set_value('template', 'translator', self.txt_translator.text().strip())
+
+    def _build_translator_field(self):
+        self.gb_translator = QGroupBox(self.tab_general)
+        layout = QVBoxLayout(self.gb_translator)
+        self.txt_translator = QLineEdit(self.gb_translator)
+        self.lbl_translator_hint = QLabel(self.gb_translator)
+        self.lbl_translator_hint.setWordWrap(True)
+        self.txt_translator.setText(config.value('template', 'translator') or '')
+        layout.addWidget(self.txt_translator)
+        layout.addWidget(self.lbl_translator_hint)
+        parent = self.tab_general.layout()
+        index = parent.indexOf(self.gb_deepl)
+        parent.insertWidget(index if index >= 0 else max(0, parent.count() - 1), self.gb_translator)
 
     def change_deepl_key(self):
         config.set_value('api', 'deepl_key', self.txt_deepl_key.text())

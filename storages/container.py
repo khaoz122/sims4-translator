@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 import os
+import re
 import json
 import xml.etree.ElementTree as ElementTree
 from json import JSONDecodeError
@@ -14,6 +15,21 @@ from packer.stbl import Stbl
 from singletons.config import config
 from singletons.state import app_state
 from utils.functions import md5, parsexml
+
+
+def translator_token() -> str:
+    raw = str(config.value('template', 'translator') or '').strip()
+    raw = raw.replace(' ', '_')
+    raw = re.sub(r'[\\/:*?"<>|]+', '', raw)
+    raw = re.sub(r'_+', '_', raw).strip('._')
+    return raw
+
+
+def with_translator(name: str) -> str:
+    token = translator_token()
+    if token:
+        return '{}_{}'.format(name, token)
+    return name
 
 
 class Container:
@@ -58,7 +74,8 @@ class Container:
         template_conflict = config.value('template', 'conflict')
         template_non_conflict = config.value('template', 'non_conflict')
         template = template_non_conflict if config.value('save', 'experemental') else template_conflict
-        return template.format(name=self.name, lang_s=language_source, lang_d=language_dest)
+        base = template.format(name=self.name, lang_s=language_source, lang_d=language_dest)
+        return with_translator(base)
 
     def open(self) -> List[tuple]:
         filename = os.path.join(self.directory, self.fullname)

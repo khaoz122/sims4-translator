@@ -42,12 +42,14 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v1.5.0' }}
-          name: Sims 4 Translator 1.5 para Windows
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v1.5.1' }}
+          name: Sims 4 Translator ${{ github.ref_type == 'tag' && github.ref_name || 'v1.5.1' }} para Windows
           body: |
             Descomprime el zip y abre `Sims4Translator.exe`. No hace falta instalar Python.
 
             Windows puede avisar que el archivo no está firmado (SmartScreen). Elige Más información y Ejecutar de todas formas.
+
+            En Opciones, «Nombre del traductor» se añade al final del archivo guardado, por ejemplo `1_Mod_SPA_ES_tunombre`.
 
             La clave de IA se escribe en Opciones y se guarda en `prefs/config.xml`, dentro de esta misma carpeta.
           files: Sims4Translator-windows.zip

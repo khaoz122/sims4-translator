@@ -1,5 +1,9 @@
 # Changelog
 
+## Version 1.5.1 - 2026-12-25
+
+- Optional translator name in Options. Saved packages are named `1_Mod_SPA_ES_yourname`
+
 ## Version 1.5 - 2026-12-25
 
 - Fixed Google Translate error 429: requests are paced, retried with backoff, and a blocked line no longer aborts the whole batch

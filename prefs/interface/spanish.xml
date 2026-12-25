@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="es_ES" name="Español (Spanish)" version="1.5" authors="Onnya">
+<ts language="es_ES" name="Español (Spanish)" version="1.5.1" authors="Onnya">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -467,6 +467,14 @@ Errors:
     <string>
       <source>DeepL API key</source>
       <translation>Clave API de DeepL</translation>
+    </string>
+    <string>
+      <source>Translator name</source>
+      <translation>Nombre del traductor</translation>
+    </string>
+    <string>
+      <source>Added at the end of the saved package. Example: 1_Mod_SPA_ES_yourname. Leave it empty to keep the current name.</source>
+      <translation>Se añade al final del paquete guardado. Ejemplo: 1_Mod_SPA_ES_tunombre. Déjalo vacío para no cambiar el nombre.</translation>
     </string>
     <string>
       <source>AI translation</source>
