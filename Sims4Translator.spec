@@ -17,7 +17,7 @@ a = Analysis(
         ('prefs', 'prefs'),
         ('fonts', 'fonts'),
         ('resources/logo.ico', 'resources'),
-        ('resources/logo.png', 'resources'),
+        ('resources/images/logo.png', 'resources'),
     ] + pyside_datas,
     hiddenimports=pyside_hidden,
     hookspath=[],
