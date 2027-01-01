@@ -1,5 +1,7 @@
 # Sims 4 Translator
 
+[![CI](https://github.com/khaoz122/sims4-translator/actions/workflows/ci.yml/badge.svg)](https://github.com/khaoz122/sims4-translator/actions/workflows/ci.yml)
+
 Traduce mods de Los Sims 4. Es gratis para Windows. La app para Mac con chip Apple ya está preparada; el archivo se publicará en Releases cuando GitHub tenga un Mac libre para compilarla.
 
 [Descargar para Windows](https://github.com/khaoz122/sims4-translator/releases/latest/download/Sims4Translator-1.5.3-windows.zip)
@@ -21,6 +23,12 @@ Fork de [voky1/sims4-translator](https://github.com/voky1/sims4-translator), con
 7. Guarda la traducción en un paquete aparte, o finalízala dentro del mod abierto.
 
 No hace falta instalar Python. El archivo lleva el número de versión, por ejemplo `Sims4Translator-1.5.3-windows.zip`. El de Mac, cuando esté publicado, será `Sims4Translator-1.5.3-macos.zip` y no abre en un Mac Intel.
+
+## Publicación
+
+Cada cambio en `main` pasa por una comprobación automática: que el código cargue.
+
+Para publicar una versión se crea una etiqueta `v1.5.4` (el número de `utils/constants.py`). Eso genera el archivo de Windows y, si GitHub tiene un Mac libre, el de Mac. Los dos llevan ese número en el nombre.
 
 ## Qué puede hacer
 
