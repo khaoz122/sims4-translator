@@ -23,13 +23,14 @@ def _prepare_runtime():
         sys.__excepthook__(exc_type, exc, tb)
 
     sys.excepthook = _crash_log
+    return base
 
 
-_prepare_runtime()
+_APP_DIR = _prepare_runtime()
 
 import glob
 from PySide6.QtWidgets import QApplication
-from PySide6.QtGui import QFontDatabase
+from PySide6.QtGui import QFontDatabase, QIcon
 
 from windows.main_window import MainWindow
 
@@ -60,6 +61,11 @@ def main():
     app.setStyleSheet(stylesheet())
 
     window = MainWindow()
+    icon_file = os.path.join(_APP_DIR, 'resources', 'logo.ico')
+    if os.path.isfile(icon_file):
+        icon = QIcon(icon_file)
+        app.setWindowIcon(icon)
+        window.setWindowIcon(icon)
     window.show()
 
     exit_status = app.exec()

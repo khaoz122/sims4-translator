@@ -1,5 +1,9 @@
 # Changelog
 
+## Version 1.5.2 - 2027-01-01
+
+- New application icon, also used by the Windows executable
+
 ## Version 1.5.1 - 2026-12-25
 
 - Optional translator name in Options. Saved packages are named `1_Mod_SPA_ES_yourname`
