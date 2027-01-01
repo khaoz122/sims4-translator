@@ -1,8 +1,8 @@
 # Sims 4 Translator
 
-Traduce mods de Los Sims 4. Es gratis, para Windows y para Mac con chip Apple, y no hace falta instalar Python.
+Traduce mods de Los Sims 4. Es gratis para Windows. La app para Mac con chip Apple ya está preparada; el archivo se publicará en Releases cuando GitHub tenga un Mac libre para compilarla.
 
-[Descargar para Windows](https://github.com/khaoz122/sims4-translator/releases/latest/download/Sims4Translator-windows.zip) · [Descargar para Mac](https://github.com/khaoz122/sims4-translator/releases/latest/download/Sims4Translator-macos.zip)
+[Descargar para Windows](https://github.com/khaoz122/sims4-translator/releases/latest/download/Sims4Translator-windows.zip)
 
 ![Traduce tus mods](docs/social-preview.png)
 
@@ -20,7 +20,7 @@ Fork de [voky1/sims4-translator](https://github.com/voky1/sims4-translator), con
 6. Guarda el diccionario si vas a corregir el texto o si el mod se actualiza.
 7. Guarda la traducción en un paquete aparte, o finalízala dentro del mod abierto.
 
-No hace falta instalar Python. El zip de Mac no abre en un Mac Intel.
+No hace falta instalar Python. El archivo de Mac, cuando esté publicado, será `Sims4Translator-macos.zip` y no abre en un Mac Intel.
 
 ## Qué puede hacer
 
