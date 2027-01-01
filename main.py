@@ -7,10 +7,25 @@ import sys
 def _prepare_runtime():
     """Run from the program folder so prefs/, fonts/ and dictionary/ stay writable."""
     if getattr(sys, 'frozen', False):
-        base = os.path.dirname(os.path.abspath(sys.executable))
-        internal = os.path.join(base, '_internal')
-        if not os.path.isdir(os.path.join(base, 'prefs')) and os.path.isdir(os.path.join(internal, 'prefs')):
-            base = internal
+        exe_dir = os.path.dirname(os.path.abspath(sys.executable))
+        candidates = []
+        meipass = getattr(sys, '_MEIPASS', None)
+        if meipass:
+            candidates.append(meipass)
+        candidates.append(exe_dir)
+        candidates.append(os.path.join(exe_dir, '_internal'))
+        if exe_dir.endswith(os.path.join('Contents', 'MacOS')):
+            contents = os.path.dirname(exe_dir)
+            candidates.extend([
+                os.path.join(contents, 'Frameworks'),
+                os.path.join(contents, 'Resources'),
+                os.path.join(contents, 'Frameworks', '_internal'),
+            ])
+        base = exe_dir
+        for candidate in candidates:
+            if os.path.isdir(os.path.join(candidate, 'prefs')):
+                base = candidate
+                break
     else:
         base = os.path.dirname(os.path.abspath(__file__))
     os.chdir(base)
@@ -61,11 +76,13 @@ def main():
     app.setStyleSheet(stylesheet())
 
     window = MainWindow()
-    icon_file = os.path.join(_APP_DIR, 'resources', 'logo.ico')
-    if os.path.isfile(icon_file):
-        icon = QIcon(icon_file)
-        app.setWindowIcon(icon)
-        window.setWindowIcon(icon)
+    for name in ('logo.png', 'logo.ico'):
+        icon_file = os.path.join(_APP_DIR, 'resources', name)
+        if os.path.isfile(icon_file):
+            icon = QIcon(icon_file)
+            app.setWindowIcon(icon)
+            window.setWindowIcon(icon)
+            break
     window.show()
 
     exit_status = app.exec()

@@ -1,5 +1,9 @@
 # Changelog
 
+## Version 1.5.3 - 2027-01-01
+
+- macOS app for Apple silicon. The Windows build is unchanged in behavior.
+
 ## Version 1.5.2 - 2027-01-01
 
 - New application icon, also used by the Windows executable

@@ -1,15 +1,24 @@
 # -*- mode: python ; coding: utf-8 -*-
-"""Windows folder build. Run on Windows: pyinstaller --noconfirm Sims4Translator.spec"""
+"""Folder build. Windows: pyinstaller --noconfirm Sims4Translator.spec
+Mac: the same command, on a Mac, produces Sims4Translator.app."""
+
+import sys
 
 from PyInstaller.utils.hooks import collect_all
 
 pyside_datas, pyside_binaries, pyside_hidden = collect_all('PySide6')
+is_darwin = sys.platform == 'darwin'
 
 a = Analysis(
     ['main.py'],
     pathex=[],
     binaries=pyside_binaries,
-    datas=[('prefs', 'prefs'), ('fonts', 'fonts'), ('resources/logo.ico', 'resources')] + pyside_datas,
+    datas=[
+        ('prefs', 'prefs'),
+        ('fonts', 'fonts'),
+        ('resources/logo.ico', 'resources'),
+        ('resources/logo.png', 'resources'),
+    ] + pyside_datas,
     hiddenimports=pyside_hidden,
     hookspath=[],
     hooksconfig={},
@@ -25,7 +34,7 @@ exe = EXE(
     [],
     exclude_binaries=True,
     name='Sims4Translator',
-    icon='resources/logo.ico',
+    icon=None if is_darwin else 'resources/logo.ico',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -44,3 +53,12 @@ coll = COLLECT(
     name='Sims4Translator',
     contents_directory='.',
 )
+
+if is_darwin:
+    app = BUNDLE(
+        coll,
+        name='Sims4Translator.app',
+        icon='resources/logo.icns',
+        bundle_identifier='com.khaoz122.sims4translator',
+        codesign_identity='-',
+    )

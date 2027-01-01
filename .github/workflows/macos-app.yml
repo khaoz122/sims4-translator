@@ -1,0 +1,56 @@
+name: macOS app
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Build
+        run: pyinstaller --noconfirm Sims4Translator.spec
+
+      - name: Zip
+        run: |
+          test -d dist/Sims4Translator.app
+          ditto -c -k --keepParent dist/Sims4Translator.app Sims4Translator-macos.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sims4Translator-macos
+          path: Sims4Translator-macos.zip
+          if-no-files-found: error
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v1.5.3' }}
+          name: Sims 4 Translator ${{ github.ref_type == 'tag' && github.ref_name || 'v1.5.3' }}
+          body: |
+            Windows: descomprime `Sims4Translator-windows.zip` y abre `Sims4Translator.exe`. Si SmartScreen avisa, elige Más información y Ejecutar de todas formas.
+
+            Mac con chip Apple (M1 o posterior): descomprime `Sims4Translator-macos.zip` y abre `Sims4Translator.app`. La primera vez macOS puede bloquearlo: clic derecho sobre la app, Abrir, y confirma. Si dice que está dañado, en Terminal: `xattr -dr com.apple.quarantine` y arrastra la app al final de esa línea.
+
+            No hace falta instalar Python. En Opciones, «Nombre del traductor» se añade al final del archivo guardado. La clave de IA se guarda en `prefs/config.xml`, dentro de la carpeta del programa.
+          files: Sims4Translator-macos.zip
+          make_latest: true
+          overwrite_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
