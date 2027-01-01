@@ -3,6 +3,7 @@
 ## Version 1.5.3 - 2027-01-01
 
 - macOS app for Apple silicon. The Windows build is unchanged in behavior.
+- Download names include the version: `Sims4Translator-1.5.3-windows.zip` and `Sims4Translator-1.5.3.exe`.
 
 ## Version 1.5.2 - 2027-01-01
 

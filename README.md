@@ -2,7 +2,7 @@
 
 Traduce mods de Los Sims 4. Es gratis para Windows. La app para Mac con chip Apple ya está preparada; el archivo se publicará en Releases cuando GitHub tenga un Mac libre para compilarla.
 
-[Descargar para Windows](https://github.com/khaoz122/sims4-translator/releases/latest/download/Sims4Translator-windows.zip)
+[Descargar para Windows](https://github.com/khaoz122/sims4-translator/releases/latest/download/Sims4Translator-1.5.3-windows.zip)
 
 ![Traduce tus mods](docs/social-preview.png)
 
@@ -11,8 +11,8 @@ Fork de [voky1/sims4-translator](https://github.com/voky1/sims4-translator), con
 ## Cómo se usa
 
 1. Descomprime el zip.
-   - En Windows, abre `Sims4Translator.exe`. Si SmartScreen avisa, pulsa **Más información** y luego **Ejecutar de todas formas**.
-   - En Mac con chip Apple (M1 o posterior), abre `Sims4Translator.app`. La primera vez macOS puede bloquearlo: clic derecho, **Abrir**, y confirma. Si dice que está dañado, en Terminal escribe `xattr -dr com.apple.quarantine` y arrastra la app al final de esa línea.
+   - En Windows, abre `Sims4Translator-1.5.3.exe`. Si SmartScreen avisa, pulsa **Más información** y luego **Ejecutar de todas formas**.
+   - En Mac con chip Apple (M1 o posterior), abre `Sims4Translator-1.5.3.app`. La primera vez macOS puede bloquearlo: clic derecho, **Abrir**, y confirma. Si dice que está dañado, en Terminal escribe `xattr -dr com.apple.quarantine` y arrastra la app al final de esa línea.
 2. En **Opciones**, elige el idioma de origen y el de destino.
 3. Si quieres, escribe tu nombre en **Nombre del traductor**. El paquete se guardará como `1_Mod_SPA_ES_tunombre`. Si lo dejas vacío, el nombre no cambia.
 4. Abre el mod (`.package`).
@@ -20,7 +20,7 @@ Fork de [voky1/sims4-translator](https://github.com/voky1/sims4-translator), con
 6. Guarda el diccionario si vas a corregir el texto o si el mod se actualiza.
 7. Guarda la traducción en un paquete aparte, o finalízala dentro del mod abierto.
 
-No hace falta instalar Python. El archivo de Mac, cuando esté publicado, será `Sims4Translator-macos.zip` y no abre en un Mac Intel.
+No hace falta instalar Python. El archivo lleva el número de versión, por ejemplo `Sims4Translator-1.5.3-windows.zip`. El de Mac, cuando esté publicado, será `Sims4Translator-1.5.3-macos.zip` y no abre en un Mac Intel.
 
 ## Qué puede hacer
 

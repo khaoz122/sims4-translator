@@ -27,29 +27,42 @@ jobs:
       - name: Build
         run: pyinstaller --noconfirm Sims4Translator.spec
 
+      - name: Version
+        id: ver
+        shell: bash
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            ver="${GITHUB_REF_NAME#v}"
+          else
+            ver=$(python -c "import pathlib,re; t=pathlib.Path('utils/constants.py').read_text(encoding='utf-8'); print(re.search(r\"APP_VERSION = '([^']+)'\", t).group(1))")
+          fi
+          echo "version=$ver" >> "$GITHUB_OUTPUT"
+
       - name: Zip
         run: |
+          ver="${{ steps.ver.outputs.version }}"
           test -d dist/Sims4Translator.app
-          ditto -c -k --keepParent dist/Sims4Translator.app Sims4Translator-macos.zip
+          mv dist/Sims4Translator.app "dist/Sims4Translator-$ver.app"
+          ditto -c -k --keepParent "dist/Sims4Translator-$ver.app" "Sims4Translator-$ver-macos.zip"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Sims4Translator-macos
-          path: Sims4Translator-macos.zip
+          name: Sims4Translator-${{ steps.ver.outputs.version }}-macos
+          path: Sims4Translator-${{ steps.ver.outputs.version }}-macos.zip
           if-no-files-found: error
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v1.5.3' }}
-          name: Sims 4 Translator ${{ github.ref_type == 'tag' && github.ref_name || 'v1.5.3' }}
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: Sims 4 Translator v${{ steps.ver.outputs.version }}
           body: |
-            Windows: descomprime `Sims4Translator-windows.zip` y abre `Sims4Translator.exe`. Si SmartScreen avisa, elige Más información y Ejecutar de todas formas.
+            Windows: descomprime `Sims4Translator-${{ steps.ver.outputs.version }}-windows.zip` y abre `Sims4Translator-${{ steps.ver.outputs.version }}.exe`. Si SmartScreen avisa, elige Más información y Ejecutar de todas formas.
 
-            Mac con chip Apple (M1 o posterior): descomprime `Sims4Translator-macos.zip` y abre `Sims4Translator.app`. La primera vez macOS puede bloquearlo: clic derecho sobre la app, Abrir, y confirma. Si dice que está dañado, en Terminal: `xattr -dr com.apple.quarantine` y arrastra la app al final de esa línea.
+            Mac con chip Apple (M1 o posterior): descomprime `Sims4Translator-${{ steps.ver.outputs.version }}-macos.zip` y abre `Sims4Translator-${{ steps.ver.outputs.version }}.app`. La primera vez macOS puede bloquearlo: clic derecho sobre la app, Abrir, y confirma. Si dice que está dañado, en Terminal: `xattr -dr com.apple.quarantine` y arrastra la app al final de esa línea.
 
             No hace falta instalar Python. En Opciones, «Nombre del traductor» se añade al final del archivo guardado. La clave de IA se guarda en `prefs/config.xml`, dentro de la carpeta del programa.
-          files: Sims4Translator-macos.zip
+          files: Sims4Translator-${{ steps.ver.outputs.version }}-macos.zip
           make_latest: true
           overwrite_files: true
         env:
