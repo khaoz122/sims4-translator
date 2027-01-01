@@ -60,8 +60,6 @@ jobs:
           body: |
             Windows: descomprime `Sims4Translator-${{ steps.ver.outputs.version }}-windows.zip` y abre `Sims4Translator-${{ steps.ver.outputs.version }}.exe`. Si SmartScreen avisa, elige Más información y Ejecutar de todas formas.
 
-            Mac con chip Apple (M1 o posterior): descomprime `Sims4Translator-${{ steps.ver.outputs.version }}-macos.zip` y abre `Sims4Translator-${{ steps.ver.outputs.version }}.app`. La primera vez macOS puede bloquearlo: clic derecho sobre la app, Abrir, y confirma. Si dice que está dañado, en Terminal: `xattr -dr com.apple.quarantine` y arrastra la app al final de esa línea.
-
             No hace falta instalar Python. En Opciones, «Nombre del traductor» se añade al final del archivo guardado. La clave de IA se guarda en `prefs/config.xml`, dentro de la carpeta del programa.
           files: Sims4Translator-${{ steps.ver.outputs.version }}-windows.zip
           make_latest: true
